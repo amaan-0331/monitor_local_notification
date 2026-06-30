@@ -57,7 +57,7 @@ class MonitorLocalNotification {
       );
 
       await _plugin.initialize(
-        settings,
+        settings: settings,
         onDidReceiveNotificationResponse: _handleNotificationResponse,
       );
 
@@ -154,7 +154,7 @@ class MonitorLocalNotification {
     _pendingLogs = null;
 
     if (clearNotification) {
-      await _plugin.cancel(_config.notificationId);
+      await _plugin.cancel(id: _config.notificationId);
     }
   }
 
@@ -222,10 +222,10 @@ class MonitorLocalNotification {
     final body = _buildBody(snapshot.stats);
 
     await _plugin.show(
-      _config.notificationId,
-      title,
-      body,
-      details,
+      id: _config.notificationId,
+      title: title,
+      body: body,
+      notificationDetails: details,
       payload: _config.payload ?? _defaultPayload,
     );
   }
