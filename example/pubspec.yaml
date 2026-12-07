@@ -12,15 +12,16 @@ dependencies:
     sdk: flutter
   http: ^1.6.0
   http_parser: ^4.1.2
-  monitor: ^1.1.1
-  monitor_http: ^1.0.0
+  material_ui: ^1.12.0
+  monitor: ^2.0.0
+  monitor_http: ^1.2.0
   monitor_local_notification:
     path: ../
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  very_good_analysis: ^10.0.0
+  very_good_analysis: ^11.1.0
 
 flutter:
   uses-material-design: true

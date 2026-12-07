@@ -1,15 +1,14 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:monitor/monitor.dart';
 import 'package:monitor/src/models/api_log_entry.dart';
 
 typedef MonitorNotificationTapHandler = void Function();
 
 class MonitorLocalNotification {
-  MonitorLocalNotification._();
+  new _();
   static final MonitorLocalNotification instance = MonitorLocalNotification._();
 
   static const String _defaultPayload = 'monitor_open';
@@ -407,7 +406,7 @@ class MonitorLocalNotification {
 }
 
 class MonitorNotificationConfig {
-  const MonitorNotificationConfig({
+  const new({
     this.notificationId = 9001,
     this.title = 'Monitor Stats',
     this.subtitle = 'Live Monitor stats',
@@ -460,7 +459,7 @@ class MonitorNotificationConfig {
 
 @immutable
 class MonitorNotificationStats {
-  const MonitorNotificationStats({
+  const new({
     required this.total,
     required this.httpTotal,
     required this.httpSuccess,
@@ -473,7 +472,7 @@ class MonitorNotificationStats {
     required this.messageError,
   });
 
-  factory MonitorNotificationStats.fromLogs(List<LogEntry> logs) {
+  factory fromLogs(List<LogEntry> logs) {
     var httpTotal = 0;
     var httpSuccess = 0;
     var httpError = 0;
@@ -567,7 +566,7 @@ class MonitorNotificationStats {
 }
 
 class MonitorNotificationSnapshot {
-  const MonitorNotificationSnapshot({
+  const new({
     required this.stats,
     required this.lastEntryId,
     required this.lastEntrySummary,
